@@ -1,0 +1,6 @@
+.env
+.cpcache/
+.clj-kondo/
+target/
+.idea/
+.claude/

@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: datomic
+      POSTGRES_USER: datomic
+      POSTGRES_PASSWORD: datomic
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datomic"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  transactor:
+    build:
+      context: ./docker/transactor
+      args:
+        DATOMIC_USER: ${DATOMIC_USER}
+        DATOMIC_PASSWORD: ${DATOMIC_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATOMIC_LICENSE_KEY: ${DATOMIC_LICENSE_KEY}
+    ports:
+      - "4334:4334"
+      - "4335:4335"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 4334 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  postgres_data:

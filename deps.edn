@@ -1,0 +1,12 @@
+{:paths ["src"]
+
+ :deps {com.datomic/peer         {:mvn/version "1.0.7075"}
+        org.postgresql/postgresql {:mvn/version "42.7.3"}
+        ring/ring-jetty-adapter   {:mvn/version "1.12.1"}
+        metosin/reitit            {:mvn/version "0.7.2"}
+        metosin/muuntaja          {:mvn/version "0.6.10"}
+        cheshire/cheshire         {:mvn/version "5.13.0"}}
+
+ :mvn/repos {"datomic" {:url "https://my.datomic.com/repo"}}
+
+ :aliases {:run {:main-opts ["-m" "app.core"]}}}
